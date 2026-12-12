@@ -1,0 +1,41 @@
+.app {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.summary-grids {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: var(--space-4);
+}
+
+.expenses-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.counter {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn {
+  background-color: rgb(69, 69, 229);
+  color: #fff;
+  padding: 10px;
+  width: 250px;
+}

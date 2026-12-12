@@ -1,0 +1,12 @@
+.header {
+    margin-bottom: 24px;
+}
+
+.header h1 {
+    color: #4f46e5;
+    margin: 0;
+}
+
+.header p {
+    color: #6b7280;
+}

@@ -1,0 +1,10 @@
+.empty-state {
+    text-align: center;
+    padding: 32px 16px;
+    color: #6b7280;
+}
+
+.empty-state h4 {
+    margin: 0 0 8px;
+    color: #111827;
+}
