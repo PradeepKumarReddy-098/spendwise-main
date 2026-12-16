@@ -1,5 +1,5 @@
 .app {
-  max-width: 800px;
+
   margin: 0 auto;
   padding: 24px;
 }
@@ -8,7 +8,8 @@
   display: flex;
   align-items: center;
   gap: 20px;
-  margin-bottom: var(--space-4);
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
 }
 
 .expenses-list {
@@ -22,6 +23,8 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
   margin-bottom: 16px;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
 }
 
 .counter {
@@ -33,11 +36,8 @@
   justify-content: center;
 }
 
-.btn {
-  background-color: rgb(69, 69, 229);
-  color: #fff;
-  padding: 10px;
-  width: 250px;
+.expenses-category {
+  margin-top: var(--space-4);
 }
 
 .btn {
@@ -45,4 +45,21 @@
   color: #fff;
   padding: 10px;
   width: 250px;
+}
+
+@media (max-width: 900px) {
+  .summary-grid {
+    flex-direction: column;
+  }
+
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.a123 {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }

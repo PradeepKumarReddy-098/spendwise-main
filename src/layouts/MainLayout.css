@@ -11,3 +11,9 @@
     padding: 24px;
     max-width: 1000px;
 }
+
+@media (max-width: 900px) {
+    .main-layout-content {
+        padding: var(--space-4);
+    }
+}

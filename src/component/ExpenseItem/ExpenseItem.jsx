@@ -1,8 +1,9 @@
 import React from "react";
+import { MdDelete } from "react-icons/md";
 import { formatCurrency, formatDate } from "../../utils/formatCurrency";
 import "./ExpenseItem.css";
 
-function ExpenseItem({ title, date, amount, category, notes }) {
+function ExpenseItem({ title, date, amount, category, notes, onDelete }) {
   return (
     <li className="expense-item">
       <div>
@@ -12,7 +13,12 @@ function ExpenseItem({ title, date, amount, category, notes }) {
         </p>
       </div>
       {notes !== "" && <p>{notes}</p>}
-      <strong>{formatCurrency(amount)}</strong>
+      <div className="expense-actions">
+        <strong>{formatCurrency(amount)}</strong>
+        <button className="icon-btn" onClick={onDelete}>
+          <MdDelete />
+        </button>
+      </div>
     </li>
   );
 }
