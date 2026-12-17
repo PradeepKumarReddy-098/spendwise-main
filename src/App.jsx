@@ -1,28 +1,6 @@
-// import React, { useState } from "react";
-// import "./App.css";
-
-// function App() {
-//   const [count, setCount] = useState(0);
-
-//   const handleClick = () => {
-//     setCount(count + 1);
-//   };
-
-//   return (
-//     <div className="counter">
-//       <h2>{count}</h2>
-//       <button className="btn" onClick={handleClick}>
-//         +
-//       </button>
-//     </div>
-//   );
-// }
-
-// export default App;
-
 import { useState } from "react";
 import { FiTrendingUp } from "react-icons/fi";
-import { FiTarget } from "react-icons/fi";
+import { FiTarget, FiPlus } from "react-icons/fi";
 import { FaThList } from "react-icons/fa";
 import Header from "./component/Header/Header.jsx";
 import SummaryCard from "./component/SummaryCard/SummaryCard.jsx";
@@ -31,11 +9,12 @@ import EmptyState from "./component/EmptyState/EmptyState.jsx";
 import CategoryCard from "./component/CategoryCard/CategoryCard.jsx";
 import MainLayout from "./layouts/MainLayout.jsx";
 import ConfirmDialog from "./component/ConfirmDialog/ConfirmDialog.jsx";
-import { formatCurrency } from "./utils/formatCurrency.js";
+import ExpenseFormModal from "./component/ExpenseFormModal/ExpenseFormModal.jsx";
+import { formatCurrency, formatDate } from "./utils/formatCurrency.js";
 import { getCategorySpent } from "./utils/expensesStatus.js";
 import "./App.css";
 
-const categories = [
+const initalCategories = [
   { id: 1, name: "Food", color: "#f47230", budget: 2500 },
   { id: 2, name: "Travel", color: "#257de0", budget: 3500 },
   { id: 3, name: "Shopping", color: "#ee7fac", budget: 1500 },
@@ -49,6 +28,7 @@ const initalExpenses = [
     amount: 15000,
     category: "Bills",
     date: "2026-12-01",
+    paymentMethod: "UPI",
     notes: "Monthly rent of Home",
   },
   {
@@ -57,6 +37,7 @@ const initalExpenses = [
     amount: 220,
     category: "Food",
     date: "2026-12-03",
+    paymentMethod: "UPI",
     notes: "",
   },
   {
@@ -65,6 +46,7 @@ const initalExpenses = [
     amount: 1790,
     category: "Shopping",
     date: "2026-12-04",
+    paymentMethod: "UPI",
     notes: "Buy HouseHold items",
   },
   {
@@ -73,15 +55,17 @@ const initalExpenses = [
     amount: 500,
     category: "Travel",
     date: "2026-12-05",
+    paymentMethod: "UPI",
     notes: "Paid for the metro",
   },
   {
     id: 5,
     title: "Movie tickets",
     amount: 640,
+    paymentMethod: "UPI",
     category: "Entertainment",
     date: "2026-12-06",
-    // notes: "",
+    notes: "",
   },
 ];
 
@@ -90,7 +74,10 @@ function App() {
   const monthlyBudget = 30000;
 
   const [expenses, setExpenses] = useState(initalExpenses);
+  const [categories, setCategories] = useState(initalCategories);
   const [deleting, setDeleting] = useState(null);
+  const [showExpensesForm, setShowExpensesForm] = useState(false);
+  const [editingExpense, setEditingExpense] = useState(null);
   const totalSpent = expenses.reduce((sum, expense) => sum + expense.amount, 0);
   const budgetLeft = monthlyBudget - totalSpent;
 
@@ -99,9 +86,51 @@ function App() {
     setDeleting(null);
   }
 
+  function openAddForm() {
+    setEditingExpense(null);
+    setIsFormOpen(true);
+  }
+
+  function openEditForm(expense) {
+    setEditingExpense(expense);
+    setShowExpensesForm(true);
+  }
+
+  function closeForm() {
+    setShowExpensesForm(false);
+    setEditingExpense(null);
+  }
+
+  function handleSaveData(expense) {
+    if (editingExpense) {
+      setExpenses(
+        expenses.map((e) =>
+          e.id === editingExpense.id
+            ? { ...expense, id: editingExpense.id }
+            : e,
+        ),
+      );
+    } else {
+      const newExpense = { ...expense, id: Date.now() };
+      setExpenses([newExpense, ...expenses]);
+    }
+    setShowExpensesForm(false);
+    setEditingExpense(null);
+  }
+
+  // const onSave = handleSaveData()
+
   return (
     <MainLayout>
       <div className="app">
+        {showExpensesForm && (
+          <ExpenseFormModal
+            expense={editingExpense}
+            onClose={closeForm}
+            categories={categories}
+            onSave={handleSaveData}
+          />
+        )}
         {deleting && (
           <ConfirmDialog
             title="Delete expense?"
@@ -116,7 +145,14 @@ function App() {
             <h2>Hi, {userName}!</h2>
             <p>Here is your spending this month. </p>
           </div>
+          <button
+            onClick={() => setShowExpensesForm(true)}
+            className="btn btn-primary"
+          >
+            <FiPlus /> Add Expenses
+          </button>
         </div>
+
         <div className="summary-grids">
           <SummaryCard
             title="Total Spent"
@@ -147,10 +183,11 @@ function App() {
                   title={expense.title}
                   category={expense.category}
                   date={expense.date}
-                  paymentMethod="UPI"
+                  paymentMethod={expense.paymentMethod}
                   amount={expense.amount}
                   notes={expense.notes}
                   onDelete={() => setDeleting(expense)}
+                  onEdit={() => openEditForm(expense)}
                 />
               ))}
             </ul>
