@@ -1,10 +1,9 @@
-import React from "react";
 import {
   FiHome,
-  FiGrid,
   FiList,
-  FiUser,
+  FiGrid,
   FiBarChart2,
+  FiUser,
   FiX,
 } from "react-icons/fi";
 import "./Sidebar.css";
@@ -17,26 +16,43 @@ const menuItems = [
   { label: "Profile", icon: <FiUser /> },
 ];
 
-function Sidebar() {
+function Sidebar({ isOpen, onClose }) {
   const activeItem = "Dashboard";
+
   return (
-    <div className="sidebar">
-      <h2 className="sidebar-logo">Spendwise</h2>
-      <nav>
-        {menuItems.map((item) => (
-          <a
-            key={item.label}
-            href="#"
-            className={
-              item.label === activeItem ? "sidebar-link active" : "sidebar-link"
-            }
+    <>
+      {isOpen && <div className="sidebar-overlay" onClick={onClose} />}
+
+      <aside className={isOpen ? "sidebar open" : "sidebar"}>
+        <div className="sidebar-header">
+          <h2 className="sidebar-logo">SpendWise</h2>
+          <button
+            className="icon-btn sidebar-close"
+            onClick={onClose}
+            title="Close menu"
           >
-            {item.icon}
-            <span>{item.label}</span>
-          </a>
-        ))}
-      </nav>
-    </div>
+            <FiX />
+          </button>
+        </div>
+        <nav>
+          {menuItems.map((item) => (
+            <a
+              key={item.label}
+              href="#"
+              className={
+                item.label === activeItem
+                  ? "sidebar-link active"
+                  : "sidebar-link"
+              }
+              onClick={onClose}
+            >
+              {item.icon}
+              <span>{item.label}</span>
+            </a>
+          ))}
+        </nav>
+      </aside>
+    </>
   );
 }
 

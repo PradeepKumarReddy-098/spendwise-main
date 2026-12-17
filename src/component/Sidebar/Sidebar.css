@@ -43,8 +43,8 @@
     display: none;
 }
 
-/* Small screens: the sidebar is hidden on the left until it is opened  */
-/* @media (max-width: 900px) {
+/* Small screens: the sidebar is hidden on the left until it is opened */
+@media (max-width: 900px) {
     .sidebar {
         position: fixed;
         top: 0;
@@ -71,4 +71,4 @@
         background-color: rgba(17, 24, 39, 0.4);
         z-index: 20;
     }
-} */
+}

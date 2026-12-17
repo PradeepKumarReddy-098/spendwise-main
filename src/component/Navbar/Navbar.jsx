@@ -1,10 +1,20 @@
 import React from "react";
+import { FiMenu } from "react-icons/fi";
 import "./Navbar.css";
 
-function Navbar() {
+function Navbar({ onMenuClick }) {
   return (
     <header className="navbar">
-      <h3 className="navbar-title">DashBoard</h3>
+      <div className="navbar-left">
+        <button
+          className="icon-btn navbar-menu-btn"
+          onClick={onMenuClick}
+          title="Open menu"
+        >
+          <FiMenu />
+        </button>
+        <h3 className="navbar-title">Dashboard</h3>
+      </div>
       <div className="navbar-user">
         <span className="navbar-avatar">J</span>
         <span>John</span>
