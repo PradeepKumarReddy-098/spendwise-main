@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { FiTrendingUp } from "react-icons/fi";
 import { FiTarget, FiPlus } from "react-icons/fi";
 import { FaThList } from "react-icons/fa";
@@ -10,85 +10,30 @@ import CategoryCard from "./component/CategoryCard/CategoryCard.jsx";
 import MainLayout from "./layouts/MainLayout.jsx";
 import ConfirmDialog from "./component/ConfirmDialog/ConfirmDialog.jsx";
 import ExpenseFormModal from "./component/ExpenseFormModal/ExpenseFormModal.jsx";
+import Loader from "./component/Loader/Loader.jsx";
+import ErrorState from "./component/ErrorState/ErrorState.jsx";
 import { formatCurrency, formatDate } from "./utils/formatCurrency.js";
 import { getCategorySpent } from "./utils/expensesStatus.js";
 import "./App.css";
-
-const initalCategories = [
-  { id: 1, name: "Food", color: "#f47230", budget: 2500 },
-  { id: 2, name: "Travel", color: "#257de0", budget: 3500 },
-  { id: 3, name: "Shopping", color: "#ee7fac", budget: 1500 },
-  { id: 4, name: "Bills", color: "#f2a600", budget: 18000 },
-  { id: 5, name: "Entertainment", color: "#6a4ce2", budget: 1500 },
-];
-const initalExpenses = [
-  {
-    id: 1,
-    title: "House rent",
-    amount: 15000,
-    category: "Bills",
-    date: "2026-12-01",
-    paymentMethod: "UPI",
-    notes: "Monthly rent of Home",
-  },
-  {
-    id: 2,
-    title: "Swiggy - Lunch",
-    amount: 220,
-    category: "Food",
-    date: "2026-12-03",
-    paymentMethod: "UPI",
-    notes: "",
-  },
-  {
-    id: 3,
-    title: "Amazon order",
-    amount: 1790,
-    category: "Shopping",
-    date: "2026-12-04",
-    paymentMethod: "UPI",
-    notes: "Buy HouseHold items",
-  },
-  {
-    id: 4,
-    title: "Metro recharge",
-    amount: 500,
-    category: "Travel",
-    date: "2026-12-05",
-    paymentMethod: "UPI",
-    notes: "Paid for the metro",
-  },
-  {
-    id: 5,
-    title: "Movie tickets",
-    amount: 640,
-    paymentMethod: "UPI",
-    category: "Entertainment",
-    date: "2026-12-06",
-    notes: "",
-  },
-];
 
 function App() {
   const userName = "john";
   const monthlyBudget = 30000;
 
-  const [expenses, setExpenses] = useState(initalExpenses);
-  const [categories, setCategories] = useState(initalCategories);
+  const [expenses, setExpenses] = useState([]);
+  const [categories, setCategories] = useState([]);
   const [deleting, setDeleting] = useState(null);
   const [showExpensesForm, setShowExpensesForm] = useState(false);
   const [editingExpense, setEditingExpense] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [retryConter, setRetryConter] = useState(0);
   const totalSpent = expenses.reduce((sum, expense) => sum + expense.amount, 0);
   const budgetLeft = monthlyBudget - totalSpent;
 
   function handleDelete(id) {
     setExpenses(expenses.filter((item) => item.id !== id));
     setDeleting(null);
-  }
-
-  function openAddForm() {
-    setEditingExpense(null);
-    setIsFormOpen(true);
   }
 
   function openEditForm(expense) {
@@ -118,7 +63,45 @@ function App() {
     setEditingExpense(null);
   }
 
+  function handleRetry() {
+    setLoading(true);
+    setRetryConter(retryConter + 1);
+  }
+
   // const onSave = handleSaveData()
+
+  useEffect(() => {
+    async function loadData() {
+      try {
+        const expensesResponse = await fetch("http://localhost:3001/expenses");
+        const categoriesResponse = await fetch(
+          "http://localhost:3001/categories",
+        );
+        const expensesData = await expensesResponse.json();
+        const categoriesDate = await categoriesResponse.json();
+        setExpenses(expensesData);
+        setCategories(categoriesDate);
+      } catch {
+        console.log("Data is not loaded", retryConter);
+        setError("Data is not loaded. Please check the server and Retry");
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadData();
+  }, [retryConter]);
+
+  if (loading) {
+    return <Loader />;
+  }
+
+  if (error) {
+    return (
+      <MainLayout>
+        <ErrorState message={error} onRetry={handleRetry} />
+      </MainLayout>
+    );
+  }
 
   return (
     <MainLayout>

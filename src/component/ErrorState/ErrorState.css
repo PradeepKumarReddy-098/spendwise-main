@@ -1,0 +1,17 @@
+.error-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    text-align: center;
+}
+
+.error-state-icon {
+    font-size: 40px;
+    color: var(--color-danger);
+}
+
+.error-state p {
+    color: var(--color-text-muted);
+}

@@ -1,0 +1,99 @@
+{
+  "expenses": [
+    {
+      "id": 1,
+      "title": "House rent",
+      "amount": 15000,
+      "category": "Bills",
+      "date": "2026-12-01",
+      "paymentMethod": "UPI",
+      "notes": "Monthly rent for 2BHK"
+    },
+    {
+      "id": 2,
+      "title": "Swiggy - Lunch",
+      "amount": 220,
+      "category": "Food",
+      "date": "2026-12-03",
+      "paymentMethod": "UPI",
+      "notes": ""
+    },
+    {
+      "id": 3,
+      "title": "Amazon order",
+      "amount": 1790,
+      "category": "Shopping",
+      "date": "2026-12-04",
+      "paymentMethod": "Card",
+      "notes": "Household items"
+    },
+    {
+      "id": 4,
+      "title": "Metro recharge",
+      "amount": 500,
+      "category": "Travel",
+      "date": "2026-12-05",
+      "paymentMethod": "UPI",
+      "notes": ""
+    },
+    {
+      "id": 5,
+      "title": "Movie tickets",
+      "amount": 640,
+      "category": "Entertainment",
+      "date": "2026-12-06",
+      "paymentMethod": "Card",
+      "notes": ""
+    },
+    {
+      "id": 6,
+      "title": "Electricity bill",
+      "amount": 1850,
+      "category": "Bills",
+      "date": "2026-12-08",
+      "paymentMethod": "UPI",
+      "notes": ""
+    },
+    {
+      "id": 7,
+      "title": "Zomato - Dinner",
+      "amount": 450,
+      "category": "Food",
+      "date": "2026-12-10",
+      "paymentMethod": "Cash",
+      "notes": ""
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "Food",
+      "color": "#f47230",
+      "budget": 2500
+    },
+    {
+      "id": 2,
+      "name": "Travel",
+      "color": "#257de0",
+      "budget": 3500
+    },
+    {
+      "id": 3,
+      "name": "Shopping",
+      "color": "#ee7fac",
+      "budget": 1500
+    },
+    {
+      "id": 4,
+      "name": "Bills",
+      "color": "#f2a600",
+      "budget": 18000
+    },
+    {
+      "id": 5,
+      "name": "Entertainment",
+      "color": "#6a4ce2",
+      "budget": 1500
+    }
+  ]
+}

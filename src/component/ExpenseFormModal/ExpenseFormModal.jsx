@@ -20,7 +20,6 @@ function createInitalFormData(expense, categories) {
 }
 
 function ExpenseFormModal({ categories, onClose, onSave, expense }) {
-  console.log(expense);
   const [form, setForm] = useState(createInitalFormData(expense, categories));
   const [errors, setErrors] = useState({});
 
