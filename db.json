@@ -48,7 +48,7 @@
     {
       "id": 6,
       "title": "Electricity bill",
-      "amount": 1850,
+      "amount": 1800,
       "category": "Bills",
       "date": "2026-12-08",
       "paymentMethod": "UPI",
@@ -62,6 +62,24 @@
       "date": "2026-12-10",
       "paymentMethod": "Cash",
       "notes": ""
+    },
+    {
+      "title": "Food",
+      "amount": 50,
+      "category": "Food",
+      "date": "2026-12-18",
+      "paymentMethod": "Cash",
+      "notes": "",
+      "id": 8
+    },
+    {
+      "title": "Food Feast",
+      "amount": 1500,
+      "category": "Entertainment",
+      "date": "2026-12-19",
+      "paymentMethod": "Cash",
+      "notes": "Party at food feast",
+      "id": 10
     }
   ],
   "categories": [

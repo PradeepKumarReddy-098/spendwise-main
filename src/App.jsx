@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import axios from "axios";
 import { FiTrendingUp } from "react-icons/fi";
 import { FiTarget, FiPlus } from "react-icons/fi";
 import { FaThList } from "react-icons/fa";
@@ -14,6 +15,13 @@ import Loader from "./component/Loader/Loader.jsx";
 import ErrorState from "./component/ErrorState/ErrorState.jsx";
 import { formatCurrency, formatDate } from "./utils/formatCurrency.js";
 import { getCategorySpent } from "./utils/expensesStatus.js";
+import {
+  getExpenses,
+  getCategories,
+  createExpense,
+  updateExpense,
+  deleteExpense,
+} from "./services/api.js";
 import "./App.css";
 
 function App() {
@@ -31,9 +39,15 @@ function App() {
   const totalSpent = expenses.reduce((sum, expense) => sum + expense.amount, 0);
   const budgetLeft = monthlyBudget - totalSpent;
 
-  function handleDelete(id) {
-    setExpenses(expenses.filter((item) => item.id !== id));
-    setDeleting(null);
+  async function handleDelete(id) {
+    try {
+      const data = await deleteExpense(id);
+      setExpenses(expenses.filter((item) => item.id !== id));
+    } catch {
+      setError("Something went wrong plese check the server");
+    } finally {
+      setDeleting(null);
+    }
   }
 
   function openEditForm(expense) {
@@ -46,21 +60,21 @@ function App() {
     setEditingExpense(null);
   }
 
-  function handleSaveData(expense) {
+  async function handleSaveData(expense) {
     if (editingExpense) {
-      setExpenses(
-        expenses.map((e) =>
-          e.id === editingExpense.id
-            ? { ...expense, id: editingExpense.id }
-            : e,
-        ),
-      );
+      const edited = await updateExpense(editingExpense.id, expense);
+      setExpenses(expenses.map((e) => (e.id === edited.id ? edited : e)));
+      closeForm();
     } else {
-      const newExpense = { ...expense, id: Date.now() };
-      setExpenses([newExpense, ...expenses]);
+      try {
+        const created = await createExpense(expense);
+        setExpenses([created, ...expenses]);
+        setShowExpensesForm(false);
+        setEditingExpense(null);
+      } catch {
+        setError("Something went wrong plese check the server");
+      }
     }
-    setShowExpensesForm(false);
-    setEditingExpense(null);
   }
 
   function handleRetry() {
@@ -68,19 +82,13 @@ function App() {
     setRetryConter(retryConter + 1);
   }
 
-  // const onSave = handleSaveData()
-
   useEffect(() => {
     async function loadData() {
       try {
-        const expensesResponse = await fetch("http://localhost:3001/expenses");
-        const categoriesResponse = await fetch(
-          "http://localhost:3001/categories",
-        );
-        const expensesData = await expensesResponse.json();
-        const categoriesDate = await categoriesResponse.json();
-        setExpenses(expensesData);
-        setCategories(categoriesDate);
+        const expensesResponse = await getExpenses();
+        const categoriesResponse = await getCategories();
+        setExpenses(expensesResponse);
+        setCategories(categoriesResponse);
       } catch {
         console.log("Data is not loaded", retryConter);
         setError("Data is not loaded. Please check the server and Retry");
