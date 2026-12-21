@@ -1,5 +1,9 @@
 import { useState, useEffect } from "react";
-import axios from "axios";
+import { Navigate, Route, Routes } from "react-router-dom";
+import Dashboard from "./pages/Dashboard/Dashboard.jsx";
+import Expenses from "./pages/Expenses/Expenses.jsx";
+import Categories from "./pages/Categories/Categories.jsx";
+import Profile from "./pages/Profile/Profile.jsx";
 import { FiTrendingUp } from "react-icons/fi";
 import { FiTarget, FiPlus } from "react-icons/fi";
 import { FaThList } from "react-icons/fa";
@@ -39,43 +43,62 @@ function App() {
   const totalSpent = expenses.reduce((sum, expense) => sum + expense.amount, 0);
   const budgetLeft = monthlyBudget - totalSpent;
 
-  async function handleDelete(id) {
-    try {
-      const data = await deleteExpense(id);
-      setExpenses(expenses.filter((item) => item.id !== id));
-    } catch {
-      setError("Something went wrong plese check the server");
-    } finally {
-      setDeleting(null);
-    }
+  async function handleAddExpense(formData) {
+    const created = await createExpense(formData);
+    setExpenses([created, ...expenses]);
   }
 
-  function openEditForm(expense) {
-    setEditingExpense(expense);
-    setShowExpensesForm(true);
+  async function handleUpdateExpense(id, formData) {
+    const updated = await updateExpense(id, formData);
+    setExpenses(
+      expenses.map((expense) =>
+        expense.id === updated.id ? updated : expense,
+      ),
+    );
   }
 
-  function closeForm() {
-    setShowExpensesForm(false);
-    setEditingExpense(null);
+  async function handleDeleteExpense(id) {
+    await deleteExpense(id);
+    setExpenses(expenses.filter((expense) => expense.id !== id));
   }
 
-  async function handleSaveData(expense) {
-    if (editingExpense) {
-      const edited = await updateExpense(editingExpense.id, expense);
-      setExpenses(expenses.map((e) => (e.id === edited.id ? edited : e)));
-      closeForm();
-    } else {
-      try {
-        const created = await createExpense(expense);
-        setExpenses([created, ...expenses]);
-        setShowExpensesForm(false);
-        setEditingExpense(null);
-      } catch {
-        setError("Something went wrong plese check the server");
-      }
-    }
-  }
+  // async function handleDelete(id) {
+  //   try {
+  //     const data = await deleteExpense(id);
+  //     setExpenses(expenses.filter((item) => item.id !== id));
+  //   } catch {
+  //     setError("Something went wrong plese check the server");
+  //   } finally {
+  //     setDeleting(null);
+  //   }
+  // }
+
+  // function openEditForm(expense) {
+  //   setEditingExpense(expense);
+  //   setShowExpensesForm(true);
+  // }
+
+  // function closeForm() {
+  //   setShowExpensesForm(false);
+  //   setEditingExpense(null);
+  // }
+
+  // async function handleSaveData(expense) {
+  //   if (editingExpense) {
+  //     const edited = await updateExpense(editingExpense.id, expense);
+  //     setExpenses(expenses.map((e) => (e.id === edited.id ? edited : e)));
+  //     closeForm();
+  //   } else {
+  //     try {
+  //       const created = await createExpense(expense);
+  //       setExpenses([created, ...expenses]);
+  //       setShowExpensesForm(false);
+  //       setEditingExpense(null);
+  //     } catch {
+  //       setError("Something went wrong plese check the server");
+  //     }
+  //   }
+  // }
 
   function handleRetry() {
     setLoading(true);
@@ -112,94 +135,45 @@ function App() {
   }
 
   return (
-    <MainLayout>
-      <div className="app">
-        {showExpensesForm && (
-          <ExpenseFormModal
-            expense={editingExpense}
-            onClose={closeForm}
-            categories={categories}
-            onSave={handleSaveData}
-          />
-        )}
-        {deleting && (
-          <ConfirmDialog
-            title="Delete expense?"
-            message={`${deleting.title} will be delete permently.`}
-            onCancel={() => setDeleting(null)}
-            onConfirm={() => handleDelete(deleting.id)}
-          />
-        )}
-        <Header />
-        <div className="page-header">
-          <div>
-            <h2>Hi, {userName}!</h2>
-            <p>Here is your spending this month. </p>
-          </div>
-          <button
-            onClick={() => setShowExpensesForm(true)}
-            className="btn btn-primary"
-          >
-            <FiPlus /> Add Expenses
-          </button>
-        </div>
+    <Routes>
+      <Route element={<MainLayout />}>
+        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+        <Route
+          path="/dashboard"
+          element={
+            <Dashboard
+              userName={userName}
+              monthlyBudget={monthlyBudget}
+              expenses={expenses}
+            />
+          }
+        />
+        <Route
+          path="/expenses"
+          element={
+            <Expenses
+              expenses={expenses}
+              categories={categories}
+              onAdd={handleAddExpense}
+              onUpdate={handleUpdateExpense}
+              onDelete={handleDeleteExpense}
+            />
+          }
+        />
 
-        <div className="summary-grids">
-          <SummaryCard
-            title="Total Spent"
-            value={formatCurrency(totalSpent)}
-            icon={<FiTrendingUp />}
-          />
-          <SummaryCard
-            title="Budget Left"
-            value={formatCurrency(budgetLeft)}
-            danger={budgetLeft < 0}
-            icon={<FiTarget />}
-          />
-          <SummaryCard
-            title="Expenses"
-            value={expenses.length}
-            icon={<FaThList />}
-          />
-        </div>
-        <div className="card">
-          <h3>Recent Expenses</h3>
-          {expenses.length === 0 ? (
-            <EmptyState />
-          ) : (
-            <ul className="expenses-list">
-              {expenses.map((expense) => (
-                <ExpenseItem
-                  key={expense.id}
-                  title={expense.title}
-                  category={expense.category}
-                  date={expense.date}
-                  paymentMethod={expense.paymentMethod}
-                  amount={expense.amount}
-                  notes={expense.notes}
-                  onDelete={() => setDeleting(expense)}
-                  onEdit={() => openEditForm(expense)}
-                />
-              ))}
-            </ul>
-          )}
-        </div>
-        <div className="expenses-category">
-          <h3>Categories</h3>
-          <div className="category-grid">
-            {categories.map((category) => (
-              <CategoryCard
-                key={category.id}
-                name={category.name}
-                color={category.color}
-                budget={category.budget}
-                spent={getCategorySpent(expenses, category.name)}
-              />
-            ))}
-          </div>
-        </div>
-      </div>
-    </MainLayout>
+        <Route
+          path="/categories"
+          element={<Categories expenses={expenses} categories={categories} />}
+        />
+        <Route
+          path="/profile"
+          element={
+            <Profile userName={userName} monthlyBudget={monthlyBudget} />
+          }
+        />
+      </Route>
+      <Route path="/exit" element={<h1>I"M outside of main layout</h1>} />
+    </Routes>
   );
 }
 

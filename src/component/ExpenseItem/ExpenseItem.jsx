@@ -25,12 +25,16 @@ function ExpenseItem({
       {notes !== "" && <p>{notes}</p>}
       <div className="expense-actions">
         <strong>{formatCurrency(amount)}</strong>
-        <button className="icon-btn" onClick={onEdit} title="Edit">
-          <FiEdit2 />
-        </button>
-        <button className="icon-btn" onClick={onDelete}>
-          <MdDelete />
-        </button>
+        {onEdit && (
+          <button className="icon-btn" onClick={onEdit} title="Edit">
+            <FiEdit2 />
+          </button>
+        )}
+        {onDelete && (
+          <button className="icon-btn" onClick={onDelete}>
+            <MdDelete />
+          </button>
+        )}
       </div>
     </li>
   );

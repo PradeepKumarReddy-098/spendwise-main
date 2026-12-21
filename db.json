@@ -30,7 +30,7 @@
     {
       "id": 4,
       "title": "Metro recharge",
-      "amount": 500,
+      "amount": 150,
       "category": "Travel",
       "date": "2026-12-05",
       "paymentMethod": "UPI",

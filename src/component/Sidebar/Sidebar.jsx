@@ -1,3 +1,4 @@
+import { NavLink } from "react-router-dom";
 import {
   FiHome,
   FiList,
@@ -9,16 +10,14 @@ import {
 import "./Sidebar.css";
 
 const menuItems = [
-  { label: "Dashboard", icon: <FiHome /> },
-  { label: "Expenses", icon: <FiList /> },
-  { label: "Categories", icon: <FiGrid /> },
-  { label: "Reports", icon: <FiBarChart2 /> },
-  { label: "Profile", icon: <FiUser /> },
+  { label: "Dashboard", path: "/dashboard", icon: <FiHome /> },
+  { label: "Expenses", path: "/expenses", icon: <FiList /> },
+  { label: "Categories", path: "/categories", icon: <FiGrid /> },
+  { label: "Reports", path: "/reports", icon: <FiBarChart2 /> },
+  { label: "Profile", path: "/profile", icon: <FiUser /> },
 ];
 
 function Sidebar({ isOpen, onClose }) {
-  const activeItem = "Dashboard";
-
   return (
     <>
       {isOpen && <div className="sidebar-overlay" onClick={onClose} />}
@@ -36,19 +35,15 @@ function Sidebar({ isOpen, onClose }) {
         </div>
         <nav>
           {menuItems.map((item) => (
-            <a
+            <NavLink
               key={item.label}
-              href="#"
-              className={
-                item.label === activeItem
-                  ? "sidebar-link active"
-                  : "sidebar-link"
-              }
+              to={item.path}
+              className="sidebar-link"
               onClick={onClose}
             >
               {item.icon}
               <span>{item.label}</span>
-            </a>
+            </NavLink>
           ))}
         </nav>
       </aside>

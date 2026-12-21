@@ -1,0 +1,23 @@
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    max-width: 480px;
+}
+
+.profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+}
+
+.profile-card p {
+    color: var(--color-text-muted);
+}
