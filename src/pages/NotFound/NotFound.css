@@ -1,0 +1,24 @@
+.not-found {
+    text-align: center;
+    padding: var(--space-6);
+}
+
+.not-found h1 {
+    font-size: 72px;
+    color: var(--color-primary);
+}
+
+.not-found p {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-5);
+}
+
+.not-found-actions {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-3);
+}
+
+.not-found-actions .btn-primary:hover {
+    text-decoration: none;
+}

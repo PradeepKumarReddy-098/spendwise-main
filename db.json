@@ -12,10 +12,10 @@
     {
       "id": 2,
       "title": "Swiggy - Lunch",
-      "amount": 220,
+      "amount": 320,
       "category": "Food",
       "date": "2026-12-03",
-      "paymentMethod": "UPI",
+      "paymentMethod": "Cash",
       "notes": ""
     },
     {
@@ -52,15 +52,6 @@
       "category": "Bills",
       "date": "2026-12-08",
       "paymentMethod": "UPI",
-      "notes": ""
-    },
-    {
-      "id": 7,
-      "title": "Zomato - Dinner",
-      "amount": 450,
-      "category": "Food",
-      "date": "2026-12-10",
-      "paymentMethod": "Cash",
       "notes": ""
     },
     {

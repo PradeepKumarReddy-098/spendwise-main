@@ -1,12 +1,15 @@
+import { useContext } from "react";
 import { Link } from "react-router-dom";
 import { FiTrendingUp, FiTarget, FiList } from "react-icons/fi";
+import { ExpenseContext } from "../../context/ExpenseContext";
 import SummaryCard from "../../component/SummaryCard/SummaryCard";
 import ExpenseItem from "../../component/ExpenseItem/ExpenseItem";
 import EmptyState from "../../component/EmptyState/EmptyState";
 import { formatCurrency } from "../../utils/formatCurrency";
 import "./Dashboard.css";
 
-function Dashboard({ userName, monthlyBudget, expenses }) {
+function Dashboard({ userName, monthlyBudget }) {
+  const { expenses } = useContext(ExpenseContext);
   const totalSpent = expenses.reduce((sum, expense) => sum + expense.amount, 0);
   const budgetLeft = monthlyBudget - totalSpent;
   const recentExpenses = expenses.slice(0, 5);

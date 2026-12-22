@@ -1,7 +1,10 @@
+import { useContext } from "react";
+import { ExpenseContext } from "../../context/ExpenseContext";
 import CategoryCard from "../../component/CategoryCard/CategoryCard";
 import { getCategorySpent } from "../../utils/expensesStatus";
 
-function Categories({ expenses, categories }) {
+function Categories() {
+  const { expenses, categories } = useContext(ExpenseContext);
   return (
     <div>
       <div className="page-header">

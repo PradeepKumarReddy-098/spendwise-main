@@ -1,11 +1,14 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { FiPlus } from "react-icons/fi";
+import { ExpenseContext } from "../../context/ExpenseContext";
 import ExpenseItem from "../../component/ExpenseItem/ExpenseItem";
 import EmptyState from "../../component/EmptyState/EmptyState";
 import ExpenseFormModal from "../../component/ExpenseFormModal/ExpenseFormModal";
 import ConfirmDialog from "../../component/ConfirmDialog/ConfirmDialog";
-
-function Expenses({ expenses, categories, onAdd, onUpdate, onDelete }) {
+//{ expenses, categories, onAdd, onUpdate, onDelete }
+function Expenses() {
+  const { expenses, categories, addExpense, editExpense, removeExpense } =
+    useContext(ExpenseContext);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingExpense, setEditingExpense] = useState(null);
   const [deletingExpense, setDeletingExpense] = useState(null);
@@ -28,9 +31,9 @@ function Expenses({ expenses, categories, onAdd, onUpdate, onDelete }) {
   async function handleSave(formData) {
     try {
       if (editingExpense) {
-        await onUpdate(editingExpense.id, formData);
+        await editExpense(editingExpense.id, formData);
       } else {
-        await onAdd(formData);
+        await addExpense(formData);
       }
       closeForm();
     } catch {
@@ -40,7 +43,7 @@ function Expenses({ expenses, categories, onAdd, onUpdate, onDelete }) {
 
   async function handleConfirmDelete() {
     try {
-      await onDelete(deletingExpense.id);
+      await removeExpense(deletingExpense.id);
     } catch {
       alert("Could not delete the expense. Is json-server running?");
     }
