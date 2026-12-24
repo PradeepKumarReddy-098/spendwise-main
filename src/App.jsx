@@ -7,41 +7,30 @@ import Profile from "./pages/Profile/Profile.jsx";
 import NotFound from "./pages/NotFound/NotFound.jsx";
 import { ExpenseProvider } from "./context/ExpenseContext.jsx";
 import MainLayout from "./layouts/MainLayout.jsx";
+import ProtectedRoute from "./component/ProtectedRoute.jsx";
 import "./App.css";
 
 function App() {
-  const userName = "john";
-  const monthlyBudget = 30000;
-
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
-      <Route
-        element={
-          <ExpenseProvider>
-            <MainLayout />
-          </ExpenseProvider>
-        }
-      >
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+      <Route element={<ProtectedRoute />}>
         <Route
-          path="/dashboard"
           element={
-            <Dashboard userName={userName} monthlyBudget={monthlyBudget} />
+            <ExpenseProvider>
+              <MainLayout />
+            </ExpenseProvider>
           }
-        />
-        <Route path="/expenses" element={<Expenses />} />
+        >
+          <Route path="/" element={<Navigate to="/dashboard" replace />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/expenses" element={<Expenses />} />
 
-        <Route path="/categories" element={<Categories />} />
-        <Route
-          path="/profile"
-          element={
-            <Profile userName={userName} monthlyBudget={monthlyBudget} />
-          }
-        />
-        <Route path="*" element={<NotFound />} />
+          <Route path="/categories" element={<Categories />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
       </Route>
-      <Route path="/exit" element={<h1>I"M outside of main layout</h1>} />
     </Routes>
   );
 }

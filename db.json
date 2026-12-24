@@ -87,6 +87,60 @@
       "paymentMethod": "Cash",
       "notes": "Party at food feast",
       "id": 10
+    },
+    {
+      "id": 18,
+      "title": "Swiggy - Dinner",
+      "amount": 380,
+      "category": "Food",
+      "date": "2026-11-20",
+      "paymentMethod": "UPI",
+      "notes": ""
+    },
+    {
+      "id": 19,
+      "title": "Bus pass",
+      "amount": 900,
+      "category": "Travel",
+      "date": "2026-11-25",
+      "paymentMethod": "Cash",
+      "notes": "Monthly pass"
+    },
+    {
+      "id": 10,
+      "title": "House rent",
+      "amount": 15000,
+      "category": "Bills",
+      "date": "2026-11-01",
+      "paymentMethod": "UPI",
+      "notes": ""
+    },
+    {
+      "id": 11,
+      "title": "House rent",
+      "amount": 15000,
+      "category": "Bills",
+      "date": "2026-10-01",
+      "paymentMethod": "UPI",
+      "notes": ""
+    },
+    {
+      "id": 12,
+      "title": "Diwali shopping",
+      "amount": 4200,
+      "category": "Shopping",
+      "date": "2026-10-28",
+      "paymentMethod": "Card",
+      "notes": ""
+    },
+    {
+      "id": 13,
+      "title": "House rent",
+      "amount": 15000,
+      "category": "Bills",
+      "date": "2026-09-01",
+      "paymentMethod": "UPI",
+      "notes": ""
     }
   ],
   "categories": [

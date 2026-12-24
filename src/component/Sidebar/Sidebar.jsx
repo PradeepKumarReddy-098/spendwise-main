@@ -1,4 +1,5 @@
 import { NavLink } from "react-router-dom";
+import { useContext } from "react";
 import {
   FiHome,
   FiList,
@@ -6,7 +7,9 @@ import {
   FiBarChart2,
   FiUser,
   FiX,
+  FiLogOut,
 } from "react-icons/fi";
+import { AuthContext } from "../../context/AuthContext";
 import "./Sidebar.css";
 
 const menuItems = [
@@ -19,6 +22,7 @@ const menuItems = [
 ];
 
 function Sidebar({ isOpen, onClose }) {
+  const { logout } = useContext(AuthContext);
   return (
     <>
       {isOpen && <div className="sidebar-overlay" onClick={onClose} />}
@@ -47,6 +51,10 @@ function Sidebar({ isOpen, onClose }) {
             </NavLink>
           ))}
         </nav>
+        <button className="sidebar-link sidebar-logout" onClick={logout}>
+          <FiLogOut />
+          <span>Logout</span>
+        </button>
       </aside>
     </>
   );

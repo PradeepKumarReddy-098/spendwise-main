@@ -43,6 +43,16 @@
     display: none;
 }
 
+.sidebar-logout {
+    width: 100%;
+    margin-top: var(--space-5);
+}
+
+.sidebar-logout:hover {
+    background-color: var(--color-danger-light);
+    color: var(--color-danger);
+}
+
 /* Small screens: the sidebar is hidden on the left until it is opened */
 @media (max-width: 900px) {
     .sidebar {

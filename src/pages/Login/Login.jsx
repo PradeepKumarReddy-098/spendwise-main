@@ -2,6 +2,7 @@ import { useState, useContext } from "react";
 import { useNavigate, Navigate } from "react-router-dom";
 import { findUserByEmail } from "../../services/api";
 import { AuthContext } from "../../context/AuthContext";
+import { useToggle } from "../../hooks/useToggle";
 import "./Login.css";
 
 function Login() {
@@ -11,6 +12,7 @@ function Login() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [value, toggle] = useToggle();
 
   if (user) {
     return <Navigate to="/dashboard" />;
@@ -68,13 +70,21 @@ function Login() {
             <label htmlFor="password">Password</label>
             <input
               id="password"
-              type="password"
+              type={value ? "text" : "password"}
               className="input"
               placeholder="********"
               minLength={8}
               value={password}
               onChange={(event) => setPassword(event.target.value)}
             />
+            <label className="login-show-password">
+              <input
+                type="checkbox"
+                checked={value}
+                onChange={() => toggle()}
+              />
+              Show password
+            </label>
           </div>
 
           <button

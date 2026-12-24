@@ -6,16 +6,27 @@ import { AuthContext } from "../../context/AuthContext";
 import SummaryCard from "../../component/SummaryCard/SummaryCard";
 import ExpenseItem from "../../component/ExpenseItem/ExpenseItem";
 import EmptyState from "../../component/EmptyState/EmptyState";
-import { formatCurrency } from "../../utils/formatCurrency";
+import { formatCurrency, getToday } from "../../utils/formatCurrency";
+import { getMonthlyTotals } from "../../utils/expensesStatus";
+import MonthlyBarChart from "../../component/MonthlyBarChart/MonthlyBarChart";
 import "./Dashboard.css";
 
 function Dashboard() {
   const { expenses } = useContext(ExpenseContext);
   const { user } = useContext(AuthContext);
   const { name, monthlyBudget } = user;
-  const totalSpent = expenses.reduce((sum, expense) => sum + expense.amount, 0);
+  const thisMonth = getToday().slice(0, 7); // 2026-12
+  const thisMonthExpenses = expenses.filter((expense) =>
+    expense.date.startsWith(thisMonth),
+  );
+  const totalSpent = thisMonthExpenses.reduce(
+    (sum, expense) => sum + expense.amount,
+    0,
+  );
   const budgetLeft = monthlyBudget - totalSpent;
   const recentExpenses = expenses.slice(0, 5);
+
+  const data = getMonthlyTotals(expenses, 6);
 
   return (
     <div>
@@ -44,6 +55,8 @@ function Dashboard() {
           icon={<FiList />}
         />
       </div>
+
+      <MonthlyBarChart data={data} />
 
       <div className="card">
         <div className="dashboard-recent-header">
