@@ -25,3 +25,8 @@ export async function updateExpense(id, expense) {
 export async function deleteExpense(id) {
   const response = await api.delete(`expenses/${id}`);
 }
+
+export async function findUserByEmail(email) {
+  const response = await api.get("/users", { params: { email } });
+  return response.data[0] || null;
+}

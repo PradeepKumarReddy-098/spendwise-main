@@ -4,14 +4,6 @@
   padding: 24px;
 }
 
-.summary-grid {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  gap: var(--space-4);
-  margin-bottom: var(--space-5);
-}
-
 .expenses-list {
   list-style: none;
   padding: 0;
@@ -48,9 +40,9 @@
 }
 
 @media (max-width: 900px) {
-  .summary-grid {
+  /* .summary-grid {
     flex-direction: column;
-  }
+  } */
 
   .category-grid {
     grid-template-columns: 1fr;

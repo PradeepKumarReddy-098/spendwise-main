@@ -1,0 +1,31 @@
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-logo {
+    color: var(--color-primary);
+    text-align: center;
+}
+
+.login-subtitle {
+    text-align: center;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-5);
+}
+
+.login-demo {
+    margin-top: var(--space-4);
+    padding: var(--space-3);
+    background-color: var(--color-primary-light);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+}

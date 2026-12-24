@@ -1,8 +1,12 @@
+import { useContext } from "react";
+import { AuthContext } from "../../context/AuthContext";
 import { Navigate } from "react-router-dom";
 import { formatCurrency } from "../../utils/formatCurrency";
 import "./Profile.css";
 
-function Profile({ userName, monthlyBudget }) {
+function Profile() {
+  const { user } = useContext(AuthContext);
+  const { name, monthlyBudget } = user;
   return (
     <div>
       <div className="page-header">
@@ -13,9 +17,9 @@ function Profile({ userName, monthlyBudget }) {
       </div>
 
       <div className="card profile-card">
-        <span className="profile-avatar">{userName.charAt(0)}</span>
+        <span className="profile-avatar">{name.charAt(0)}</span>
         <div>
-          <h3>{userName}</h3>
+          <h3>{name}</h3>
           <p>Monthly budget: {formatCurrency(monthlyBudget)}</p>
         </div>
       </div>

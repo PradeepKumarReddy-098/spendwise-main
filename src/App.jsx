@@ -1,4 +1,5 @@
 import { Navigate, Route, Routes } from "react-router-dom";
+import Login from "./pages/Login/Login.jsx";
 import Dashboard from "./pages/Dashboard/Dashboard.jsx";
 import Expenses from "./pages/Expenses/Expenses.jsx";
 import Categories from "./pages/Categories/Categories.jsx";
@@ -14,6 +15,7 @@ function App() {
 
   return (
     <Routes>
+      <Route path="/login" element={<Login />} />
       <Route
         element={
           <ExpenseProvider>

@@ -1,5 +1,22 @@
+.summary-grid {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+}
+
+
 .dashboard-recent-header {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
+}
+
+@media (max-width: 500px) {
+    .summary-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
 }

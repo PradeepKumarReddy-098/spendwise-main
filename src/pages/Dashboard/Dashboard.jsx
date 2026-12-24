@@ -2,14 +2,17 @@ import { useContext } from "react";
 import { Link } from "react-router-dom";
 import { FiTrendingUp, FiTarget, FiList } from "react-icons/fi";
 import { ExpenseContext } from "../../context/ExpenseContext";
+import { AuthContext } from "../../context/AuthContext";
 import SummaryCard from "../../component/SummaryCard/SummaryCard";
 import ExpenseItem from "../../component/ExpenseItem/ExpenseItem";
 import EmptyState from "../../component/EmptyState/EmptyState";
 import { formatCurrency } from "../../utils/formatCurrency";
 import "./Dashboard.css";
 
-function Dashboard({ userName, monthlyBudget }) {
+function Dashboard() {
   const { expenses } = useContext(ExpenseContext);
+  const { user } = useContext(AuthContext);
+  const { name, monthlyBudget } = user;
   const totalSpent = expenses.reduce((sum, expense) => sum + expense.amount, 0);
   const budgetLeft = monthlyBudget - totalSpent;
   const recentExpenses = expenses.slice(0, 5);
@@ -18,7 +21,7 @@ function Dashboard({ userName, monthlyBudget }) {
     <div>
       <div className="page-header">
         <div>
-          <h2>Hi, {userName}!</h2>
+          <h2>Hi, {name}!</h2>
           <p>Here is your spending this month.</p>
         </div>
       </div>
