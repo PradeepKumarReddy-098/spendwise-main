@@ -1,6 +1,5 @@
 .main-layout {
     display: flex;
-    min-height: 100vh;
 }
 
 .main-layout-body {
@@ -9,7 +8,26 @@
 
 .main-layout-content {
     padding: 24px;
-    max-width: 1400px;
+    /* max-width: 1400px; */
+}
+
+@media (min-width: 901px) {
+    .main-layout {
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .main-layout-body {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .main-layout-content {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+    }
 }
 
 @media (max-width: 900px) {

@@ -23,7 +23,15 @@ export function getMonthlyTotals(expenses, numberOfMonths = 6) {
     });
   }
 
-  console.log(result);
-
   return result;
+}
+
+export function getCategoryTotals(expenses, categories) {
+  return categories
+    .map((category) => ({
+      name: category.name,
+      color: category.color,
+      total: getCategorySpent(expenses, category.name),
+    }))
+    .filter((item) => item.total > 0);
 }

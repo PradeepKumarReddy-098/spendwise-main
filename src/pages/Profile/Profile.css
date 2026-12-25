@@ -21,3 +21,18 @@
 .profile-card p {
     color: var(--color-text-muted);
 }
+
+.profile-budget {
+    max-width: 480px;
+    margin-top: var(--space-4);
+}
+
+.profile-success {
+    margin-top: var(--space-3);
+    color: var(--color-success);
+    font-weight: 600;
+}
+
+.success-container {
+    margin-top: 20px;
+}

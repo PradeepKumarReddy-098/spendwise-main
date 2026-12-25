@@ -12,7 +12,7 @@
       "name": "John",
       "email": "john@spendwise.in",
       "password": "john123",
-      "monthlyBudget": 30000
+      "monthlyBudget": 60000
     }
   ],
   "expenses": [

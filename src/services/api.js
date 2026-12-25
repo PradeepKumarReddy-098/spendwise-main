@@ -30,3 +30,8 @@ export async function findUserByEmail(email) {
   const response = await api.get("/users", { params: { email } });
   return response.data[0] || null;
 }
+
+export async function updateUser(id, changes) {
+  const response = await api.patch(`/users/${id}`, changes);
+  return response.data;
+}

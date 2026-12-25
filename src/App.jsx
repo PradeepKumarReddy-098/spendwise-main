@@ -8,11 +8,13 @@ import NotFound from "./pages/NotFound/NotFound.jsx";
 import { ExpenseProvider } from "./context/ExpenseContext.jsx";
 import MainLayout from "./layouts/MainLayout.jsx";
 import ProtectedRoute from "./component/ProtectedRoute.jsx";
+import Demo from "./Demo.jsx";
 import "./App.css";
 
 function App() {
   return (
     <Routes>
+      <Route path="/abc" element={<Demo />} />
       <Route path="/login" element={<Login />} />
       <Route element={<ProtectedRoute />}>
         <Route

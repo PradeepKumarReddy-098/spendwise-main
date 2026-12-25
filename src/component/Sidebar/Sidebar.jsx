@@ -18,7 +18,6 @@ const menuItems = [
   { label: "Categories", path: "/categories", icon: <FiGrid /> },
   { label: "Reports", path: "/reports", icon: <FiBarChart2 /> },
   { label: "Profile", path: "/profile", icon: <FiUser /> },
-  { label: "Profiles", path: "/profiles", icon: <FiUser /> },
 ];
 
 function Sidebar({ isOpen, onClose }) {

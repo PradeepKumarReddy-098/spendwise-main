@@ -7,12 +7,16 @@ import SummaryCard from "../../component/SummaryCard/SummaryCard";
 import ExpenseItem from "../../component/ExpenseItem/ExpenseItem";
 import EmptyState from "../../component/EmptyState/EmptyState";
 import { formatCurrency, getToday } from "../../utils/formatCurrency";
-import { getMonthlyTotals } from "../../utils/expensesStatus";
+import {
+  getMonthlyTotals,
+  getCategoryTotals,
+} from "../../utils/expensesStatus";
 import MonthlyBarChart from "../../component/MonthlyBarChart/MonthlyBarChart";
+import CategoryDonutChart from "../../component/CategoryDonutChart/CategoryDonutChart";
 import "./Dashboard.css";
 
 function Dashboard() {
-  const { expenses } = useContext(ExpenseContext);
+  const { expenses, categories } = useContext(ExpenseContext);
   const { user } = useContext(AuthContext);
   const { name, monthlyBudget } = user;
   const thisMonth = getToday().slice(0, 7); // 2026-12
@@ -26,7 +30,8 @@ function Dashboard() {
   const budgetLeft = monthlyBudget - totalSpent;
   const recentExpenses = expenses.slice(0, 5);
 
-  const data = getMonthlyTotals(expenses, 6);
+  const barChartdata = getMonthlyTotals(expenses, 6);
+  const roundChartData = getCategoryTotals(expenses, categories);
 
   return (
     <div>
@@ -56,8 +61,10 @@ function Dashboard() {
         />
       </div>
 
-      <MonthlyBarChart data={data} />
-
+      <div className="chart-grid">
+        <MonthlyBarChart data={barChartdata} />
+        <CategoryDonutChart data={roundChartData} />
+      </div>
       <div className="card">
         <div className="dashboard-recent-header">
           <h3 className="card-title">Recent expenses</h3>
